@@ -187,3 +187,54 @@ class Usuario(ABC):
     @abstractmethod
     def login(self) -> str:
         pass
+
+
+class Comandante(Usuario):
+    """Comandante de una nave. Puede consultar y adquirir repuestos."""
+    
+    def __init__(self, nombre: str, id_usuario: str, nave_asignada: Nave):
+        super().__init__(nombre, id_usuario)
+        self.nave_asignada = nave_asignada
+
+    def login(self) -> str:
+        return f"Comandante {self.nombre} (ID: {self.id_usuario}) ha accedido al sistema."
+
+    def consultar_stock(self, almacen: Almacen, repuesto_nombre: str) -> str:
+        """Consulta el stock de un repuesto en un almacén."""
+        repuesto = almacen.buscar_repuesto(repuesto_nombre)
+        if repuesto:
+            return f"Stock de '{repuesto_nombre}': {repuesto.get_cantidad()} unidades."
+        return f"Repuesto '{repuesto_nombre}' no encontrado en el almacén."
+
+    def adquirir_repuesto(self, almacen: Almacen, repuesto_nombre: str, unidades: int) -> str:
+        """Adquiere repuestos para la nave asignada."""
+        repuesto = almacen.buscar_repuesto(repuesto_nombre)
+        if not repuesto:
+            return f"El repuesto '{repuesto_nombre}' no existe."
+        try:
+            repuesto.reducir_stock(unidades)
+            return f"Adquiridas {unidades} unidades de '{repuesto_nombre}'. Nuevo stock: {repuesto.get_cantidad()}"
+        except ValueError as e:
+            return f"Error al adquirir repuesto: {e}"
+
+class OperarioAlmacen(Usuario):
+    """Operario de almacén. Puede mantener catálogo y stock."""
+    
+    def __init__(self, nombre: str, id_usuario: str, almacen_asignado: Almacen):
+        super().__init__(nombre, id_usuario)
+        self.almacen_asignado = almacen_asignado
+
+    def login(self) -> str:
+        return f"Operario {self.nombre} (ID: {self.id_usuario}) ha accedido al sistema."
+
+    def mantener_catalogo(self, repuesto: Repuesto) -> str:
+        """Añade un nuevo repuesto al catálogo del almacén."""
+        self.almacen_asignado.añadir_repuesto(repuesto)
+        return f"Repuesto '{repuesto.nombre}' añadido al catálogo de {self.almacen_asignado.nombre}."
+
+    def mantener_stock(self, repuesto_nombre: str, unidades_a_añadir: int) -> str:
+        repuesto = self.almacen_asignado.buscar_repuesto(repuesto_nombre)
+        if not repuesto:
+            return f"Error: Repuesto '{repuesto_nombre}' no encontrado."
+        # Simulación: no modificamos directamente, avisamos.
+        return f"Función no implementada: no se puede modificar stock directamente por privacidad."
