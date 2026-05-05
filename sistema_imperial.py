@@ -1,4 +1,6 @@
 
+from abc import ABC, abstractmethod
+
 class Repuesto:
     """Representa una pieza de repuesto en un almacén"""
     
@@ -48,3 +50,53 @@ class Almacen:
         if not self.__catalogo:
             return 
         return "\n".join(str(r) for r in self.__catalogo)
+
+
+
+class UnidadCombate(ABC):
+    """Clase base abstracta para toda unidad militar imperial."""
+    
+    def __init__(self, identificador_combate: str, clave_transmision: int):
+        self._identificador_combate = identificador_combate
+        self._clave_transmision = clave_transmision
+
+    @abstractmethod
+    def mostrar_info(self) -> str:
+        """Método que debe implementar cada subclase."""
+        pass
+
+    def get_id_combate(self) -> str:
+        """Devuelve el identificador de combate."""
+        return self._identificador_combate
+    
+
+
+class VehiculoTerrestre(UnidadCombate):
+    """
+    Vehículo terrestre imperial (tanques, AT-AT, etc.).
+    Hereda de UnidadCombate pero NO es abstracta.
+    """
+    
+    def __init__(self, identificador_combate: str, clave_transmision: int, nombre: str):
+        super().__init__(identificador_combate, clave_transmision)
+        self.nombre = nombre
+
+    def mostrar_info(self) -> str:
+        return f"Vehículo Terrestre '{self.nombre}' ({self._identificador_combate})"
+    
+
+
+
+class Nave(UnidadCombate, ABC):
+    """Clase base abstracta para todo tipo de nave."""
+    
+    def __init__(self, identificador_combate: str, clave_transmision: int,
+                 nombre: str, catalogo_repuestos: List[str]):
+        super().__init__(identificador_combate, clave_transmision)
+        self.nombre = nombre
+        self.catalogo_repuestos = catalogo_repuestos
+
+    @abstractmethod
+    def solicitar_repuesto(self, repuesto_nombre: str) -> str:
+        """Método para solicitar un repuesto (cada nave lo implementa)."""
+        pass
