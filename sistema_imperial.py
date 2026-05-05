@@ -1,5 +1,22 @@
 
 from abc import ABC, abstractmethod
+from enum import Enum
+from typing import List, Optional
+
+
+class ClaseNaveEnum(Enum):
+    """Clase de nave estelar según el Imperio."""
+    EJECUTOR = "Ejecutor"
+    ECLIPSE = "Eclipse"
+    SOBERANO = "Soberano"
+
+class UbicacionEnum(Enum):
+    """Ubicaciones posibles para una estación espacial."""
+    ENDOR = "Endor"
+    CUMULO_RAIMOS = "Cúmulo Raimos"
+    NEBULOSA_KALIIDA = "Nebulosa Kaliida"
+
+
 
 class Repuesto:
     """Representa una pieza de repuesto en un almacén"""
@@ -100,3 +117,56 @@ class Nave(UnidadCombate, ABC):
     def solicitar_repuesto(self, repuesto_nombre: str) -> str:
         """Método para solicitar un repuesto (cada nave lo implementa)."""
         pass
+
+
+class EstacionEspacial(Nave):
+    """Estación espacial con tripulación, pasaje y ubicación."""
+    
+    def __init__(self, identificador_combate: str, clave_transmision: int,
+                 nombre: str, catalogo_repuestos: List[str],
+                 tripulacion: int, pasaje: int, ubicacion: UbicacionEnum):
+        super().__init__(identificador_combate, clave_transmision, nombre, catalogo_repuestos)
+        self.tripulacion = tripulacion
+        self.pasaje = pasaje
+        self.ubicacion = ubicacion
+
+    def mostrar_info(self) -> str:
+        return (f"Estación Espacial '{self.nombre}' ({self._identificador_combate}) | "
+                f"Trip: {self.tripulacion}, Pasaje: {self.pasaje}, Ubic: {self.ubicacion.value}")
+
+    def solicitar_repuesto(self, repuesto_nombre: str) -> str:
+        return f"Estación {self.nombre} solicita repuesto '{repuesto_nombre}' al Comando Central."
+
+class NaveEstelar(Nave):
+    """Nave estelar con tripulación, pasaje y clase (Ejecutor, Eclipse, Soberano)."""
+    
+    def __init__(self, identificador_combate: str, clave_transmision: int,
+                 nombre: str, catalogo_repuestos: List[str],
+                 tripulacion: int, pasaje: int, clase: ClaseNaveEnum):
+        super().__init__(identificador_combate, clave_transmision, nombre, catalogo_repuestos)
+        self.tripulacion = tripulacion
+        self.pasaje = pasaje
+        self.clase = clase
+
+    def mostrar_info(self) -> str:
+        return (f"Nave Estelar '{self.nombre}' ({self._identificador_combate}) | "
+                f"Clase: {self.clase.value}, Trip: {self.tripulacion}, Pasaje: {self.pasaje}")
+
+    def solicitar_repuesto(self, repuesto_nombre: str) -> str:
+        return f"Nave {self.nombre} solicita repuesto '{repuesto_nombre}'."
+    
+
+
+class CazaEstelar(Nave):
+    """Caza estelar con dotación (sin tripulación ni pasaje adicional)."""
+    
+    def __init__(self, identificador_combate: str, clave_transmision: int,
+                 nombre: str, catalogo_repuestos: List[str], dotacion: int):
+        super().__init__(identificador_combate, clave_transmision, nombre, catalogo_repuestos)
+        self.dotacion = dotacion
+
+    def mostrar_info(self) -> str:
+        return f"Caza Estelar '{self.nombre}' ({self._identificador_combate}) | Dotación: {self.dotacion}"
+
+    def solicitar_repuesto(self, repuesto_nombre: str) -> str:
+        return f"Caza {self.nombre} solicita repuesto '{repuesto_nombre}'."
