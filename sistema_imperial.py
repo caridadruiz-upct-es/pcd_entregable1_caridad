@@ -170,3 +170,20 @@ class CazaEstelar(Nave):
 
     def solicitar_repuesto(self, repuesto_nombre: str) -> str:
         return f"Caza {self.nombre} solicita repuesto '{repuesto_nombre}'."
+    
+
+
+
+    """Ya han sido añadidos las enumeraciones, respuesto, almacen y las unidades de combate"""
+
+
+class Usuario(ABC):
+    """Clase base abstracta para los usuarios del sistema."""
+    
+    def __init__(self, nombre: str, id_usuario: str):
+        self.nombre = nombre
+        self.id_usuario = id_usuario
+
+    @abstractmethod
+    def login(self) -> str:
+        pass
