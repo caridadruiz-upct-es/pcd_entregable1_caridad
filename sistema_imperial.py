@@ -238,3 +238,122 @@ class OperarioAlmacen(Usuario):
             return f"Error: Repuesto '{repuesto_nombre}' no encontrado."
         # Simulación: no modificamos directamente, avisamos.
         return f"Función no implementada: no se puede modificar stock directamente por privacidad."
+    
+
+
+"""Una vez implementado el problema vamos a probar que lo hemos hecho correctamente mediante un metodo de uso"""
+
+if __name__ == "__main__":
+ 
+    print("SISTEMA DE GESTIÓN DE MANTENIMIENTO IMPERIAL")
+
+
+
+    print("-------------------------------------------------------------------------------------------------")
+    # 1. Crear repuestos
+    print("1. CREANDO REPUESTOS")
+    tornillo = Repuesto("Tornillo", "Lucas", 100, 0.5)
+    placa = Repuesto("Placa", "Juan", 10, 250.0)
+    motor = Repuesto("Motor", "Pepe", 5, 5000.0)
+    print(tornillo)
+    print(placa)
+    print(motor)
+    print("-------------------------------------------------------------------------------------------------")
+
+
+
+
+
+    print("-------------------------------------------------------------------------------------------------")
+    # 2. Crear almacén y añadir repuestos
+    print("2. CREANDO ALMACÉN Y AÑADIENDO REPUESTOS")
+    almacen_endor = Almacen("Depósito Endor", "Endor")
+
+    almacen_endor.añadir_repuesto(tornillo)
+    almacen_endor.añadir_repuesto(placa)
+    almacen_endor.añadir_repuesto(motor)
+
+    print(f"Almacén: {almacen_endor.nombre} (Ubicación: {almacen_endor.localizacion})")
+    print("Catálogo:")
+    print(almacen_endor.listar_repuestos())
+    print("-------------------------------------------------------------------------------------------------")
+
+
+
+    print("-------------------------------------------------------------------------------------------------")
+    # 3. Crear naves (jerarquía UnidadCombate -> Nave)
+    print("3. CREANDO NAVES")
+    estacion = EstacionEspacial("EST-01", 12345, "Base Estacion",
+                                ["Tornillo", "Placa"],
+                                5000, 20000, UbicacionEnum.ENDOR)
+    nave = NaveEstelar("NAVE-01", 67890, "Nave Ejemplar",
+                       ["Motor", "Placa"],
+                       100, 5000, ClaseNaveEnum.SOBERANO)
+    caza = CazaEstelar("CAZA-01", 11111, "Cazadora Suprema",
+                       ["Tornillo"], 1)
+
+    print(estacion.mostrar_info())
+    print(nave.mostrar_info())
+    print(caza.mostrar_info())
+    print("-------------------------------------------------------------------------------------------------")
+
+
+
+
+    print("-------------------------------------------------------------------------------------------------")
+    # 4. Probar solicitud de repuestos
+    print("4. SOLICITANDO REPUESTOS (MÉTODO ABSTRACTO)")
+    print(estacion.solicitar_repuesto("Placa"))
+    print(nave.solicitar_repuesto("Motor"))
+    print(caza.solicitar_repuesto("Tornillo"))
+    print("-------------------------------------------------------------------------------------------------")
+
+
+
+
+    print("-------------------------------------------------------------------------------------------------")
+    # 5. Crear usuarios
+    print("5. CREANDO USUARIOS ")
+    comandante = Comandante("Darth Vader", "DV-01", nave)
+    operario = OperarioAlmacen("Jefe de Almacén", "OP-01", almacen_endor)
+
+    print(comandante.login())
+    print(operario.login())
+    print("-------------------------------------------------------------------------------------------------")
+
+
+
+
+
+    print("-------------------------------------------------------------------------------------------------")
+    # 6. Operaciones de comandante (consultar y adquirir)
+    print("6. OPERACIONES DE COMANDANTE")
+    print(comandante.consultar_stock(almacen_endor, "Placa"))
+    print(comandante.adquirir_repuesto(almacen_endor, "Placa", 2))
+    print(comandante.consultar_stock(almacen_endor, "Placa"))
+    print("-------------------------------------------------------------------------------------------------")
+
+
+
+
+
+    print("-------------------------------------------------------------------------------------------------")
+    # 7. Operaciones de operario (mantener catálogo)
+    print("7. OPERACIONES DE OPERARIO")
+    nuevo_repuesto = Repuesto("Sensor", "Juan", 20, 150.0)
+    print(operario.mantener_catalogo(nuevo_repuesto))
+    print("Nuevo catálogo del almacén:")
+    print(almacen_endor.listar_repuestos())
+    print("-------------------------------------------------------------------------------------------------")
+
+
+
+
+
+
+    print("-------------------------------------------------------------------------------------------------")
+    # 8. Prueba de excepción (stock insuficiente)
+    print("8. PRUEBA DE EXCEPCIÓN (STOCK INSUFICIENTE)")
+    print(comandante.adquirir_repuesto(almacen_endor, "Placa", 100))
+    print("-------------------------------------------------------------------------------------------------")
+
