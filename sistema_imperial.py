@@ -24,3 +24,27 @@ class Repuesto:
         return f"{self.nombre} (Proveedor: {self.proveedor}) - {self.__cantidad} uds. - {self.precio}€"
     
 
+class Almacen:
+    """Almacén que contiene un catálogo de repuestos"""
+    
+    def __init__(self, nombre: str, localizacion: str):
+        self.nombre = nombre
+        self.localizacion = localizacion
+        self.__catalogo = []   # lista privada de objetos Repuesto
+
+    def añadir_repuesto(self, repuesto: Repuesto):
+        """Añade un repuesto al catálogo."""
+        self.__catalogo.append(repuesto)
+
+    def buscar_repuesto(self, nombre: str):
+        """Busca un repuesto por nombre"""
+        for r in self.__catalogo:
+            if r.nombre == nombre:
+                return r
+        return None
+
+    def listar_repuestos(self):
+        """Devuelve una cadena con todos los repuestos."""
+        if not self.__catalogo:
+            return 
+        return "\n".join(str(r) for r in self.__catalogo)
